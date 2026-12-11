@@ -284,7 +284,7 @@ def generate_code(prompt: str) -> int:
         "--model",
         CODING_MODEL,
         "--edit-format",
-        "whole",
+        "diff",
         "--map-tokens",
         "0",
         "--no-analytics",
