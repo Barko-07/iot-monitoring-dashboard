@@ -11,7 +11,7 @@ pipeline {
     }
 
     environment {
-        DOCKER_CLI = '/Applications/Docker.app/Contents/Resources/bin/docker'
+        DOCKER_CLI = 'docker'
         IMAGE_NAME = 'iot-monitoring-dashboard'
         CONTAINER_NAME = 'iot-dashboard'
         HOST_PORT = '5002'
@@ -30,8 +30,8 @@ pipeline {
             steps {
                 sh '''
                     "$DOCKER_CLI" run --rm \
-                      -v "$WORKSPACE:/app:ro" \
-                      -w /app \
+                      -v jenkins_home:/var/jenkins_home:ro \
+                      -w "$WORKSPACE" \
                       python:3.12-slim \
                       sh -c '
                         pip install --no-cache-dir -r requirements.txt &&
