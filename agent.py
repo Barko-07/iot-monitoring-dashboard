@@ -287,10 +287,16 @@ def generate_code(prompt: str) -> int:
         "whole",
         "--map-tokens",
         "0",
+        "--no-analytics",
         "--no-auto-commits",
         "--no-dirty-commits",
-        "--yes",
+        "--yes-always",
+        "--read",
+        str(CONTEXT),
     ]
+    for test_file in TEST_FILES:
+        if Path(test_file).is_file():
+            cmd.extend(["--read", test_file])
     cmd.extend(["--message", prompt, *APP_SOURCE_FILES])
     return subprocess.run(cmd).returncode
 
