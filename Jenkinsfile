@@ -72,21 +72,21 @@ pipeline {
                 sh '''
                     sleep 3
 
-                    curl --fail \
-                      --retry 10 \
-                      --retry-delay 2 \
-                      --retry-all-errors \
-                      --connect-timeout 5 \
-                      --max-time 10 \
-                      "http://127.0.0.1:$HOST_PORT/health"
-
-                    curl --fail \
-                      --retry 5 \
-                      --retry-delay 2 \
-                      --retry-all-errors \
-                      --connect-timeout 5 \
-                      --max-time 10 \
-                      "http://127.0.0.1:$HOST_PORT/api/sensors"
+                    "$DOCKER_CLI" run --rm \
+                      --network "container:$CONTAINER_NAME" \
+                      python:3.12-slim \
+                      python -c "import time, urllib.request as r
+for path in ('/health', '/api/sensors'):
+    for attempt in range(10):
+        try:
+            print(path, r.urlopen('http://127.0.0.1:5000' + path, timeout=5).status)
+            break
+        except Exception as exc:
+            print('retry', path, exc)
+            time.sleep(2)
+    else:
+        raise SystemExit('FAILED: ' + path)
+"
                 '''
             }
         }
