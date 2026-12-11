@@ -383,7 +383,6 @@ def create_app(
         return jsonify(sensor_store.get_snapshot())
 
     @flask_app.get("/api/sensors/<path:topic>")
-    @flask_app.get("/api/summary")
     def api_single_sensor(topic: str):
         sensor = sensor_store.get_sensor(topic)
         if sensor is None:
